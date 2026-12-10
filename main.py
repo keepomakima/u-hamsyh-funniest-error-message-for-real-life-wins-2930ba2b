@@ -82,6 +82,11 @@ def main() -> None:
         raise SystemExit("FAIL: entry.txt must not be only whitespace")
     if written.count("\n") != 1:
         raise SystemExit("FAIL: entry.txt must be exactly one line")
+    # Exactly one sentence: a single sentence-terminating mark in the
+    # whole entry (the line's own final period). The comment above
+    # promises "one sentence" — enforce it instead of assuming it.
+    if sum(written.count(c) for c in ".!?") != 1:
+        raise SystemExit("FAIL: entry.txt must be exactly one sentence")
     if len(written.split()) > 25:
         raise SystemExit("FAIL: entry.txt is over the 25-word limit")
 
